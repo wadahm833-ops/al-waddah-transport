@@ -1,39 +1,39 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
+استيراد {
+  عرض،
+  نص،
   TextInput,
   TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-  Alert,
-} from 'react-native';
-import { StatusBar } from 'expo-status-bar';
+  ورقة الأنماط،
+  ScrollView،
+  تنبيه،
+} من 'react-native'؛
+استيراد {شريط الحالة} من 'شريط حالة المعرض'؛
 
 export default function App() {
   const [vehicle, setVehicle] = useState('سيارة');
-  const [payment, setPayment] = useState('نقداً');
+  const [payment, setPayment] = useState('مدفوع');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
 
   const requestRide = () => {
-    if (!from.trim() || !to.trim()) {
+    إذا لم يتم حذف المسافات الزائدة من المصدر أو من الهدف، {
       Alert.alert('تنبيه', 'أدخل موقع الانطلاق والوجهة');
-      return;
+      إرجاع؛
     }
 
     Alert.alert(
-      'الوضاح',
-      `تم تجهيز طلبك للمعاينة\nالمركبة: ${vehicle}\nمن: ${from}\nإلى: ${to}\nالدفع: ${payment}`
+      'الوحة',
+      `تم تجهيزها للمعاينة\nالمركبة: ${vehicle}\nمن: ${from}\n إلى: ${to}\nالدفع: ${pay}`
     );
   };
 
-  return (
+  إرجاع (
     <ScrollView style={styles.screen}>
       <StatusBar style="light" />
 
       <View style={styles.header}>
-        <Text style={styles.logo}>الوضاح</Text>
+        <Text style={styles.logo}>الوفاء</Text>
         <Text style={styles.subtitle}>للنقل والمشاوير</Text>
         <Text style={styles.city}>عطبرة - السودان</Text>
       </View>
@@ -42,11 +42,11 @@ export default function App() {
         <Text style={styles.welcome}>أهلاً بك 👋</Text>
         <Text style={styles.heading}>إلى أين تريد الذهاب؟</Text>
 
-        <Text style={styles.label}>موقع الانطلاق</Text>
+        <Text style={styles.label}>موقع الصلاح</Text>
         <TextInput
           style={styles.input}
-          placeholder="أدخل موقعك الحالي"
-          value={from}
+          placeholder="أدخل العنصر التالي"
+          القيمة = {من}
           onChangeText={setFrom}
         />
 
@@ -54,11 +54,11 @@ export default function App() {
         <TextInput
           style={styles.input}
           placeholder="إلى أين تريد الذهاب؟"
-          value={to}
+          القيمة = {إلى}
           onChangeText={setTo}
         />
 
-        <Text style={styles.heading}>اختر نوع المركبة</Text>
+        <Text style={styles.heading}>اختر نوع السماعة</Text>
 
         <View style={styles.options}>
           {['سيارة', 'ركشة'].map(item => (
@@ -66,7 +66,7 @@ export default function App() {
               key={item}
               style={[
                 styles.option,
-                vehicle === item && styles.selected,
+                المركبة === العنصر && الأنماط.المحددة،
               ]}
               onPress={() => setVehicle(item)}
             >
@@ -78,15 +78,15 @@ export default function App() {
           ))}
         </View>
 
-        <Text style={styles.heading}>طريقة الدفع</Text>
+        <Text style={styles.heading}> طريقة الدفع</Text>
 
         <View style={styles.options}>
-          {['نقداً', 'بنكك'].map(item => (
+          {['نقداً', 'بنكك').map(item => (
             <TouchableOpacity
               key={item}
               style={[
                 styles.option,
-                payment === item && styles.selected,
+                الدفع === العنصر && الأنماط.المحددة،
               ]}
               onPress={() => setPayment(item)}
             >
@@ -103,7 +103,7 @@ export default function App() {
         </TouchableOpacity>
 
         <Text style={styles.footer}>
-          الوضاح.. رحلتك تبدأ من هنا ❤️
+          الوضاح.. تبدأ من هنا ❤️
         </Text>
       </View>
     </ScrollView>
@@ -111,104 +111,104 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  screen: {
+  الشاشة: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    لون الخلفية: '#F5F7FA',
   },
-  header: {
-    backgroundColor: '#126B45',
+  رأس الصفحة: {
+    لون الخلفية: '#126B45',
     paddingTop: 65,
     paddingBottom: 35,
     alignItems: 'center',
     borderBottomLeftRadius: 30,
     borderBottomRightRadius: 30,
   },
-  logo: {
-    fontSize: 42,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
+  الشعار: {
+    حجم الخط: 42،
+    وزن الخط: 'غامق'،
+    اللون: '#FFFFFF',
   },
-  subtitle: {
-    fontSize: 20,
-    color: '#FFFFFF',
+  العنوان الفرعي: {
+    حجم الخط: 20
+    اللون: '#FFFFFF',
     marginTop: 5,
   },
-  city: {
-    color: '#D8F5E5',
+  المدينة: {
+    اللون: '#D8F5E5',
     marginTop: 12,
   },
-  content: {
-    padding: 22,
+  المحتوى: {
+    الحشو: 22،
   },
-  welcome: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#126B45',
+  مرحبًا: {
+    حجم الخط: 24
+    وزن الخط: 'غامق'،
+    اللون: '#126B45',
   },
-  heading: {
-    fontSize: 19,
-    fontWeight: 'bold',
+  العنوان: {
+    حجم الخط: 19
+    وزن الخط: 'غامق'،
     marginTop: 25,
     marginBottom: 12,
-    color: '#222222',
+    اللون: '#222222',
   },
-  label: {
-    fontSize: 15,
+  التسمية: {
+    حجم الخط: 15
     marginBottom: 8,
-    color: '#444444',
+    اللون: '#444444',
   },
-  input: {
-    backgroundColor: '#FFFFFF',
-    padding: 16,
+  الإدخال: {
+    لون الخلفية: '#FFFFFF',
+    الحشو: 16،
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#DDDDDD',
+    لون الحدود: '#DDDDDD',
     marginBottom: 15,
     textAlign: 'right',
   },
-  options: {
+  الخيارات: {
     flexDirection: 'row',
-    gap: 12,
+    الفجوة: 12،
   },
-  option: {
+  الخيار: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    padding: 18,
+    لون الخلفية: '#FFFFFF',
+    الحشو: 18،
     borderRadius: 14,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#DDDDDD',
+    لون الحدود: '#DDDDDD',
   },
-  selected: {
-    borderColor: '#126B45',
-    backgroundColor: '#E5F4EC',
+  مُحدد: {
+    لون الحدود: '#126B45',
+    لون الخلفية: '#E5F4EC',
     borderWidth: 2,
   },
   optionEmoji: {
-    fontSize: 30,
+    حجم الخط: 30
   },
-  optionText: {
-    fontSize: 17,
-    fontWeight: 'bold',
+  نص الخيار: {
+    حجم الخط: 17،
+    وزن الخط: 'غامق'،
     marginTop: 5,
-    color: '#222222',
+    اللون: '#222222',
   },
-  button: {
-    backgroundColor: '#126B45',
-    padding: 18,
+  زر: {
+    لون الخلفية: '#126B45',
+    الحشو: 18،
     borderRadius: 14,
     alignItems: 'center',
     marginTop: 30,
   },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 19,
-    fontWeight: 'bold',
+  نص الزر: {
+    اللون: '#FFFFFF',
+    حجم الخط: 19
+    وزن الخط: 'غامق'،
   },
-  footer: {
+  تذييل: {
     textAlign: 'center',
     marginTop: 25,
     marginBottom: 30,
-    color: '#777777',
+    اللون: '#777777',
   },
 });
